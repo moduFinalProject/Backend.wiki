@@ -34,8 +34,8 @@
 
 ## 배포
 
-```
 ### Dockerfile
+```
 FROM python:3.13
 
 WORKDIR /app
@@ -95,15 +95,42 @@ git clone https://github.com/your-username/your-repo.git
 cd your-repo/BACKEND
 
 # 환경 변수 설정
-nano .env
+nano .env.
+nano .env.production
 ```
 
 ### 3. 환경 변수 예시
-```env
-DATABASE_URL=postgresql://user:password@localhost:5432/job_platform
-JWT_SECRET=your-secret-key
-OPENAI_API_KEY=your-openai-key
-REDIS_URL=redis://localhost:6379
+
+#### .env.example
+```
+ENVIRONMENT=
+PORT=
+HOST=
+
+DOMAIN=
+EMAIL=
+
+DATABASE_URL=
+DB_PASSWORD=
+DB_NAME=
+DB_USER=
+DB_HOST=
+
+REDIS_HOST=
+REDIS_PORT=
+
+JWT_SECRET=
+JWT_ALGORITHUM=
+ACCESS_TOKEN_EXPIRE_MINUTES=
+
+OPENAI_API_KEY=
+
+
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_REGION=
+AWS_BUCKET_NAME=
+AWS_ENDPOINT_URL=
 ```
 
 ### 4. 서비스 실행
@@ -121,14 +148,37 @@ Lightsail 콘솔에서 다음 포트를 개방:
 - HTTPS: 443
 - Custom: 8000 (API 서버)
 
-## 환경변수 (.env)
+## 환경변수 (.env.example)
 
-```env
+```
+ENVIRONMENT=
+PORT=
+HOST=
+
+DOMAIN=
+EMAIL=
+
 DATABASE_URL=
+DB_PASSWORD=
+DB_NAME=
+DB_USER=
+DB_HOST=
+
+REDIS_HOST=
+REDIS_PORT=
+
 JWT_SECRET=
-JWT_ALGORITHM=
+JWT_ALGORITHUM=
 ACCESS_TOKEN_EXPIRE_MINUTES=
-OPENAI_URL=
+
+OPENAI_API_KEY=
+
+
+AWS_ACCESS_KEY_ID=
+AWS_SECRET_ACCESS_KEY=
+AWS_REGION=
+AWS_BUCKET_NAME=
+AWS_ENDPOINT_URL=
 ```
 
 ## 프로젝트 구조
