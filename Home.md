@@ -99,41 +99,7 @@ nano .env.
 nano .env.production
 ```
 
-### 3. 환경 변수 예시
-
-#### .env.example
-```
-ENVIRONMENT=
-PORT=
-HOST=
-
-DOMAIN=
-EMAIL=
-
-DATABASE_URL=
-DB_PASSWORD=
-DB_NAME=
-DB_USER=
-DB_HOST=
-
-REDIS_HOST=
-REDIS_PORT=
-
-JWT_SECRET=
-JWT_ALGORITHUM=
-ACCESS_TOKEN_EXPIRE_MINUTES=
-
-OPENAI_API_KEY=
-
-
-AWS_ACCESS_KEY_ID=
-AWS_SECRET_ACCESS_KEY=
-AWS_REGION=
-AWS_BUCKET_NAME=
-AWS_ENDPOINT_URL=
-```
-
-### 4. 서비스 실행
+### 3. 서비스 실행
 ```bash
 # Docker Compose로 실행
 sudo docker-compose up -d
@@ -142,7 +108,7 @@ sudo docker-compose up -d
 sudo docker-compose logs -f
 ```
 
-### 5. 방화벽 설정
+### 4. 방화벽 설정
 Lightsail 콘솔에서 다음 포트를 개방:
 - HTTP: 80
 - HTTPS: 443
