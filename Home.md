@@ -57,7 +57,7 @@ COPY . .
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 
 
-### docker-compose.yml (대기)
+### docker-compose.yml
 ```yaml
 version: '3.8'
 services:
@@ -69,26 +69,56 @@ services:
       - ./data:/app/data
     environment:
       - DATABASE_URL=postgresql://user:password@localhost:5432/job_platform
+      - REDIS_URL=redis://localhost:6379/0
       - JWT_SECRET=${JWT_SECRET}
       - OPENAI_API_KEY=${OPENAI_API_KEY}
     restart: unless-stopped
 ```
 
-### AWS lightsail 배포
+## AWS Lightsail 배포
+
+### 1. 인스턴스 준비
 ```bash
-# Docker 설치
-sudo apt update && sudo apt install docker.io docker-compose -y
+# 시스템 업데이트 및 Docker 설치
+sudo apt update && sudo apt upgrade -y
+sudo apt install docker.io docker-compose -y
 
-# 프로젝트 클론
-git clone <repo-url>
-cd <project>
-
-# 환경변수 설정
-nano .env
-
-# 실행
-sudo docker-compose up -d
+# Docker 권한 설정
+sudo usermod -aG docker $USER
 ```
+
+### 2. 프로젝트 배포
+```bash
+# 저장소 클론
+git clone https://github.com/your-username/your-repo.git
+cd your-repo/BACKEND
+
+# 환경 변수 설정
+nano .env
+```
+
+### 3. 환경 변수 예시
+```env
+DATABASE_URL=postgresql://user:password@localhost:5432/job_platform
+JWT_SECRET=your-secret-key
+OPENAI_API_KEY=your-openai-key
+REDIS_URL=redis://localhost:6379
+```
+
+### 4. 서비스 실행
+```bash
+# Docker Compose로 실행
+sudo docker-compose up -d
+
+# 로그 확인
+sudo docker-compose logs -f
+```
+
+### 5. 방화벽 설정
+Lightsail 콘솔에서 다음 포트를 개방:
+- HTTP: 80
+- HTTPS: 443
+- Custom: 8000 (API 서버)
 
 ## 환경변수 (.env)
 
